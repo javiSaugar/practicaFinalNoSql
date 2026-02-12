@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image" href="./src/imagenes/icono-logo.png" />
+    <title>Crear cuenta</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="./src/style.css">
+    <script src="./src/crearUsu.js" defer type="module" ></script>
+</head>
+<body data-bs-theme="dark" class="p-5">
+    
+    <section class="p-5">
+        
+        <div class="text-center w-25 color_beige container rounded p-2 border border-black shadow-lg" width="20%"> 
+            <div class="d-flex">
+                <a href="./login.html" class="btn color_beige texto-beige "><i class="bi bi-arrow-left-circle-fill"></i></a>
+            </div>               
+            <div class="text-center d-flex border border-black rounded">
+                <img src="./src/imagenes/icono-logo.png" alt="" class="logos p-2 mt-4">
+                <h1 class="fw-bold p-4 text-decoration-underline">Crear Usuario</h1>
+            </div>
+            <div class="p-3">
+                <h2>Email: </h2>
+                <input type="text" id="txtMailCu"  class="rounded">
+            </div>
+            <div class="p-3">
+                <h2>Contraseña: </h2>
+                <input type="password" id="txtConCu"  class="rounded">
+            </div>
+             <div class="p-3">
+                <h2>Confirmar: </h2>
+                <input type="password" id="txtConfCu" class="rounded">
+             </div>
+            <div class="p-2">
+                <button class="btn btn-dark" id="btnCusuario">Crear Cuenta</button>
+                <button class="btn" id="btnGoogle"><img src="/src/Web (mobile + desktop)/svg/dark/web_dark_sq_na.svg" alt=""></button>
+            </div>
+        </div>
+    </section>
+</body>
+</html>

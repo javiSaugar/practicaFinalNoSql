@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image" href="./src/imagenes/icono-logo.png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <link rel="stylesheet" href="./src/style.css">
+    <title>Javier-Saugar-fireBase</title>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="./src/menu.js" type="module" defer></script>
+  </head>
+  <body class="color_beige" data-bs-theme="dark">
+    <nav class="navbar navbar-expand-lg rounded-top bg-dark text-white container">
+        <div class="container-fluid">
+          <img class="navbar-brand logos" src="./src/imagenes/icono-logo.png" alt="">
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarScroll" aria-controls="navbarScroll" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="navbarScroll">
+            <ul class="navbar-nav me-auto my-2 my-lg-0 navbar-nav-scroll" style="--bs-scroll-height: 100px;">
+              <li class="nav-item">
+                <a class="nav-link active" aria-current="page" href="#usuarios">Usuarios</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="#ofertas">Ofertas de Empleo</a>
+              </li>
+              
+              <li class="nav-item">
+                <a class="nav-link disabled" id="user" aria-disabled="true">
+
+                </a>
+              </li>
+            </ul>
+            <form class="d-flex">
+              <ul class="navbar-nav me-auto my-2 my-lg-0 navbar-nav-scroll" style="--bs-scroll-height: 100px;" id="btnLogon">
+                  <li class="nav-item">
+                      <a class="nav-link active" aria-current="page" id="btnMiCv" href="#">
+                        <i class="bi bi-person-square"></i>
+                        Mi CV
+                      </a>
+                    </li>
+                  <li class="nav-item">
+                  <a class="nav-link" id="cSesion"  href="#">Cerrar sesion</a>
+                  </li>
+              </ul>
+            </form>
+          </div>
+        </div>
+      </nav>
+      
+    <section class="container bg-dark ">
+      <div class="text-center">
+        <a href="#" class="btn color_beige" data-bs-toggle="modal" data-bs-target="#modalCOferta" >Crear Oferta</a>
+      </div>
+    </section>
+    <section id="ofertas" class="d-flex flex-wrap container bg-dark p-2">
+
+    </section>
+    <section id="usuarios" class="d-flex flex-wrap container bg-dark p-2">
+    </section>
+    <footer class=" text-center  bg-dark p-3 container rounded-bottom">
+      <div >
+        <p class="texto_beige text-center">DAVID ESTO NO LO HA HECHO LA IAAAAAAAAA</p>
+      </div>
+    </footer>   
+  </body>
+<!--Modal oferta-->
+<div class="modal fade" id="modalCOferta" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title texto-beige">Crear Oferta</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body color_beige">
+        <label class="form-label">Título</label>
+        <input type="text" id="txtTitulo" class="form-control">
+
+        <label class="form-label">Empresa</label>
+        <input type="text" id="txtEmpresa" class="form-control">
+        
+        <label class="form-label">Descripción</label>
+        <input type="text" id="txtDescripcion" class="form-control">
+
+         <label class="form-label">Ciudad</label>
+        <input type="text" id="txtCiudad" class="form-control">
+      </div>
+      <div class="modal-footer d-flex justify-content-evenly">
+        <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Cerrar</button>
+        <button type="button" id="btnCOferta"  data-bs-dismiss="modal" class="btn color_beige" >Crear</button>
+      </div>
+    </div>
+  </div>
+</div>
+<!--Modal ver Oferta-->
+<div class="modal fade" id="modalVerOferta" tabindex="-1" aria-labelledby="modalVerOfertaLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content">
+      
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalVerOfertaLabel">Oferta de empleo</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+
+      <div class="modal-body color_beige d-flex justify-content-center">
+        <div class="card" style="max-width: 600px; width: 100%;">
+          
+          <div class="card-body">
+            <div class="modal-body ">
+                <div class="d-flex gap-4 align-items-start">
+                  <div class="flex-shrink-0">
+                    <img 
+                      src="./src/imagenes/icono-trabajo.png" alt="Empresa" class="rounded" style="width: 180px; height: 180px; object-fit: cover;">
+                  </div>
+                  <div class="flex-grow-1 bg-dark text-white p-4 rounded">
+                    <h4 class="fw-bold" id="tituloOF"></h4>
+
+                    <p class="mb-2">
+                      <span id="empresaOF"></span>
+                    </p>
+
+                    <p class="mb-2">
+                      <span id="ciudadOF"></span>
+                    </p>
+
+                    <p class="mt-3" id="descripcionOF"></p>
+                  </div>
+
+                </div>
+              </div>
+
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+<!--Modal ver Candidato-->
+<div class="modal fade" id="modalVerMas" tabindex="-1" aria-labelledby="modalVerMasLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="modalVerMasLabel">Usuario</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+      </div>
+
+      <div class="modal-body color_beige d-flex justify-content-center">
+        <div class="card" style="max-width: 600px; width: 100%;">
+          <img src="./src/imagenes/icono_usuario.png" class="card-img-top logos" alt="Imagen">
+          <div class="card-body">
+            <h5 class="card-title" id="nombreMI"></h5>
+            <p id="emailMI"></p>
+            <p id="puestoMI"></p>
+            <p id="ciudadMI"></p>
+            <p id="descripcionMI"></p>
+          </div>
+
+          <h5 class="card-title texto_beige p-3 fw-bold text-decoration-underline">
+            Habilidades
+          </h5>
+          <ul class="list-group list-group-flush" id="hablidadesMI"></ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+<!--Modal CV-->
+ <div class="modal fade" id="modalCV" tabindex="-1" aria-labelledby="modalCVLabel" aria-hidden="true">
+  <div class="modal-dialog modal-xl modal-dialog-scrollable">
+    <div class="modal-content border-0 shadow">
+
+      <div class="modal-header bg-dark text-white">
+        <h4 class="modal-title fw-bold" id="modalCVLabel">
+          <i class="bi bi-file-earmark-person me-2"></i>
+          Mi CV
+        </h4>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body color_beige" >
+        <form id="formCV">
+          <h5 class="fw-bold mb-3 border-bottom pb-2">Datos personales</h5>
+          <div class="row g-3 mb-4">
+            <div class="col-md-4">
+              <label class="form-label">Nombre</label>
+              <input type="text" class="form-control" id="txtNombre">
+            </div>
+            <div class="col-md-8">
+              <label class="form-label">Apellidos</label>
+              <input type="text" class="form-control" id="txtApellidos" >
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Email</label>
+              <div class="input-group">
+                <input type="email" class="form-control" id="txtEmail">
+                <span class="input-group-text">@example.com</span>
+              </div>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label">Ciudad</label>
+              <input type="text" class="form-control" id="txtCiudadCan" >
+            </div>
+          </div>
+
+          <h5 class="fw-bold mb-3 border-bottom pb-2">Perfil profesional</h5>
+          <div class="row g-3 mb-4">
+            <div class="col-md-6">
+              <label class="form-label">Puesto deseado</label>
+              <input type="text" class="form-control" id="txtPuesto" placeholder="Ej: Desarrollador Fullstack">
+            </div>
+            <div class="col-12">
+              <label class="form-label">Descripción</label>
+              <textarea class="form-control" rows="4" id="txtDescripcionCan"
+                placeholder="Cuéntanos brevemente tu experiencia, habilidades y objetivos profesionales"></textarea>
+            </div>
+          </div>
+          <h5 class="fw-bold mb-3 border-bottom pb-2">Habilidades</h5>
+          <div class="row g-3 align-items-end mb-3">
+            <div class="col-md-8">
+              <input type="text" class="form-control" id="txtHabilidad" placeholder="Ej: JavaScript, React, SQL">
+            </div>
+            <div class="col-md-4">
+              <button type="button" class="btn btn-dark w-100" id="btnHabilidad">
+                <i class="bi bi-plus-circle me-1"></i> Añadir habilidad
+              </button>
+            </div>
+          </div>
+          <div id="hablidades" >
+          </div>
+        </form>
+      </div>
+
+      <div class="modal-footer bg-dark">
+        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancelar</button>
+        <button type="button" class="btn color_beige" id="btnPublicar">
+          <i class="bi bi-upload me-1"></i> Publicar 
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+</html>

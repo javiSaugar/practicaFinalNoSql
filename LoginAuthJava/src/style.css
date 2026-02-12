@@ -1,0 +1,42 @@
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+a{
+  cursor: pointer !important;
+}
+
+.header{
+  margin-top: 10px;
+  padding-left: 2%;
+}
+
+img{
+  width: 100%;
+  height: 100%;
+}
+
+.color_beige{
+  background:  #CBBFAE;
+  color: black;
+  a:hover{
+    background-color: black;
+    color: #CBBFAE;
+  }
+}
+
+.texto_beige{
+  color: #CBBFAE;
+  text-align: center;
+}
+.logos{
+  width: 100px;
+  height: 100px;
+}
+input{
+  max-width: 100%;
+}
+p{
+  max-width: 100%;
+}
