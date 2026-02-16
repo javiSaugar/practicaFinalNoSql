@@ -43,14 +43,17 @@ function compruebaContraseñas(){
 
 document.querySelector("#btnCusuario").addEventListener("click",()=>{
     console.log("Entra")
-    if(compruebaContraseñas()){
-        let usuario = document.querySelector("#txtMailCu").value;
-        let contrasena = document.querySelector("#txtConCu").value;
-        console.log(usuario);
-        crearCuenta(usuario,contrasena);
-    }else{
-        alert("las contraseñas no coinciden")
+    if(compruebaCampos()){
+         if(compruebaContraseñas()){
+            let usuario = document.querySelector("#txtMailCu").value;
+            let contrasena = document.querySelector("#txtConCu").value;
+            console.log(usuario);
+            crearCuenta(usuario,contrasena);
+        }else{
+            mensajeError("las contraseñas no coinciden")
+        }
     }
+   
     
 })
 
@@ -83,4 +86,41 @@ function correoConfirmacion(){
         .catch((error) => {
         console.error("Error:", error.message);
         });
+}
+
+function compruebaCampos(){
+    let comprobador = true;
+    let mensaje = "Error \n";
+    if(document.querySelector("#txtMailCu").value == ""){
+        comprobador = false;
+        mensaje += "Correo electronico\n";
+    }
+    if(document.querySelector("#txtConCu").value == ""){
+        comprobador = false;
+        mensaje += "Contraseña\n";
+    }
+     if(document.querySelector("#txtConfCu").value == ""){
+        comprobador = false;
+        mensaje += "Confimación de contraseña\n";
+    }
+    if(!document.querySelector("#txtMailCu").value.includes("@") 
+        || !document.querySelector("#txtLogMail").value.includes(".")){
+        comprobador = false;
+        mensaje += "Correo necesita @ y .\n";
+    }
+    if(!comprobador){
+        mensajeError(mensaje);
+    }
+    return comprobador;
+}
+
+function mensajeError(mensaje){
+    Swal.fire({
+        position: "mid",
+        icon: "error",
+        theme:"dark",
+        title: mensaje,
+        showConfirmButton: false,
+        timer: 1000
+    });
 }

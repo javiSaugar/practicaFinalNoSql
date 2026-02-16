@@ -31,8 +31,9 @@ import { signOut } from "firebase/auth/cordova";
 document.querySelector("#btnLogin").addEventListener("click",()=>{
     let usuario = document.querySelector("#txtLogMail").value;
     let contrasena = document.querySelector("#txtLogCon").value;
-    console.log(document.querySelector("#txtLogMail").value)
-    login(usuario,contrasena);
+   if(compruebaCampos()){
+        login(usuario,contrasena);
+   }
     
 })
 
@@ -67,4 +68,35 @@ function envioCorreoRecuperacion(email){
         });
 }
 
+function compruebaCampos(){
+    let comprobador = true;
+    let mensaje = "Error \n";
+    if(document.querySelector("#txtLogMail").value == ""){
+        comprobador = false;
+        mensaje += "Correo electronico\n";
+    }
+    if(document.querySelector("#txtLogCon").value == ""){
+        comprobador = false;
+        mensaje += "Contraseña\n";
+    }
+    if(!document.querySelector("#txtLogMail").value.includes("@") 
+        || !document.querySelector("#txtLogMail").value.includes(".")){
+        comprobador = false;
+        mensaje += "Correo necesita @ y .\n";
+    }
+    if(!comprobador){
+        mensajeError(mensaje);
+    }
+    return comprobador;
+}
 
+function mensajeError(mensaje){
+    Swal.fire({
+        position: "mid",
+        icon: "error",
+        theme:"dark",
+        title: mensaje,
+        showConfirmButton: false,
+        timer: 1000
+    });
+}

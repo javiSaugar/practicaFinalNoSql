@@ -371,7 +371,7 @@ function mensajeError(mensaje){
 function mensajeCrearCv(user){
     Swal.fire({
         title: "No tienes CV ",
-        text: "no exite Cv con tu correo",
+        text: "Desea Crear su CV",
         icon: "info",
         showCancelButton: true,
         confirmButtonColor: "#CBBFAE",
@@ -390,7 +390,7 @@ function mensajeCrearCv(user){
 function comprobarTieneCv(user){
 const q = query(
         collection(db, "candidatos"),
-        where(documentId(), "==", user.uid) // Ahora sí estará definido
+        where(documentId(), "==", user.uid)
     );
     onSnapshot(q, (snapshot) => {
         if (snapshot.empty) {
