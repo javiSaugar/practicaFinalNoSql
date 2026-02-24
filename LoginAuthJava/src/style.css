@@ -8,7 +8,6 @@ a{
 }
 
 .header{
-  margin-top: 10px;
   padding-left: 2%;
 }
 
@@ -18,16 +17,19 @@ img{
 }
 
 .color_beige{
-  background:  #CBBFAE;
+  background:  #46A33F;
   color: black;
   a:hover{
-    background-color: black;
-    color: #CBBFAE;
+    background: black;
+    color: lightgreen;
   }
 }
-
+.btn_dark:hover{
+  background: #00FF88;
+  color: black;
+}
 .texto_beige{
-  color: #CBBFAE;
+  color: #46A33F;
   text-align: center;
 }
 .logos{

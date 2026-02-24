@@ -118,19 +118,7 @@ function leerCandidatos(user) {
             btn.setAttribute("data-bs-target", "#modalVerMas");
             btn.setAttribute("data-bs-toggle", "modal");
             btn.addEventListener("click",()=>{
-                document.querySelector("#nombreMI").innerHTML ='<i class="bi bi-person-vcard-fill"></i> '+ datos.nombre+" "+datos.apellidos
-                document.querySelector("#emailMI").innerHTML ='<i class="bi bi-envelope-fill m-2"></i>' + datos.email
-                document.querySelector("#puestoMI").innerHTML = '<i class="bi bi-person-workspace m-2"></i> '+datos.puesto
-                document.querySelector("#ciudadMI").innerHTML ='<i class="bi bi-house-door-fill m-2"></i> ' + datos.ciudad
-                document.querySelector("#descripcionMI").innerHTML ='<i class="bi bi-pencil-fill m-2"></i> ' + datos.descripcion
-                document.querySelector("#hablidadesMI").innerHTML = ""
-                datos.habilidades.forEach(habilidad => {   
-                    let li = document.createElement("li");
-                    li.classList.add("list-group-item","p-3");
-                    li.innerHTML = '<i class="bi bi-award-fill"></i> ' + habilidad;
-                    document.querySelector("#hablidadesMI").append(li)
-
-                });
+                verMas(doc.id);
             })
             cardDiv.append(img,  h1, p,pCiudad, btn);
             columnDiv.append(cardDiv);
@@ -448,6 +436,49 @@ async function seteoDatosModificar(user) {
     });
 }
 
+function buscarCandidato(id, vuelve) {
+    const q = query(
+        collection(db, "candidatos"),
+        where(documentId(), "==", id)
+    );
 
+    onSnapshot(q, (snapshot) => {
+        if (!snapshot.empty) {
+            snapshot.forEach((doc) => {
+                vuelve(doc.data());
+            });
+        }
+    });
+}
 
+function verMas(id) {
+    buscarCandidato(id, (datos) => {
 
+        document.querySelector("#nombreMI").innerHTML =
+            '<i class="bi bi-person-vcard-fill"></i> ' +
+            datos.nombre + " " + datos.apellidos;
+
+        document.querySelector("#emailMI").innerHTML =
+            '<i class="bi bi-envelope-fill m-2"></i>' + datos.email;
+
+        document.querySelector("#puestoMI").innerHTML =
+            '<i class="bi bi-person-workspace m-2"></i> ' + datos.puesto;
+
+        document.querySelector("#ciudadMI").innerHTML =
+            '<i class="bi bi-house-door-fill m-2"></i> ' + datos.ciudad;
+
+        document.querySelector("#descripcionMI").innerHTML =
+            '<i class="bi bi-pencil-fill m-2"></i> ' + datos.descripcion;
+
+        const lista = document.querySelector("#hablidadesMI");
+        lista.innerHTML = "";
+
+        datos.habilidades.forEach(habilidad => {
+            let li = document.createElement("li");
+            li.classList.add("list-group-item", "p-3");
+            li.innerHTML =
+                '<i class="bi bi-award-fill"></i> ' + habilidad;
+            lista.append(li);
+        });
+    });
+}
